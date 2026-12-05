@@ -1,59 +1,56 @@
-# YS Tech — frontend reconstruction
+# YS Tech Social Port
 
-A React + Vite reconstruction of the YS Tech public website, using the Readdy Version 12 preview as the visual and content reference.
+The public-facing website and portfolio platform for **YS Tech - Your Tech Partner for Growth**.
 
-## Included
+This repository is a React + Vite application. It uses custom CSS (not Tailwind CSS), React Router for navigation and Lucide React for interface icons.
 
-- Home feed with a three-column desktop layout and responsive mobile layout
-- Projects page with all 10 portfolio entries and working category filters
-- Separate Blogs page
-- About page
-- Shared private-message modal accessible from the public pages
-- Form validation that keeps entered values when errors appear
-- Responsive layouts and the YS Tech colour/type system
+## Start here
+
+Before changing code, read these project documents in order:
+
+1. [Project Guide](docs/PROJECT_GUIDE.md) - product purpose, conventions and local development.
+2. [Architecture](docs/ARCHITECTURE.md) - folder responsibilities, component rules and scrolling model.
+3. [Design System](docs/DESIGN_SYSTEM.md) - brand tokens, typography, themes and Feed reference.
+4. [Database and Backend Plan](docs/DATABASE_AND_BACKEND.md) - future data model and integration boundaries.
+5. [Security Notes](docs/SECURITY.md) - security requirements before production.
 
 ## Run locally
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20.19+ or 22.12+.
 
 ```bash
 npm install
 npm run dev
 ```
 
-To create a production build:
+Build and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Current limitations
+## Current architecture
 
-- The private-message form currently validates in the browser only. It does not send or store messages until a secure backend and notification service are connected.
-- Project likes, saves, analytics, content management, authentication, database, email marketing and the admin dashboard are not connected in this frontend pass.
-- Images currently use Readdy's generated-image URLs. Replace them with owned/local assets before production if their continued availability or usage rights are uncertain.
-- The dashboard is intentionally excluded because its Readdy design has not yet been approved.
+- `src/pages/`: route-level pages (Feed, Projects, Blogs and About).
+- `src/features/feed/components/`: Feed-specific reusable components.
+- `src/components/`: shared layout and interface components.
+- `src/components/theme/`: Light/Dark/System appearance control.
+- `src/context/`: app-wide React context.
+- `src/data/`: local seed content, not a database.
+- `src/styles.css`: existing global styles.
+- `src/styles/feed-refinement.css`: Feed typography, theme, reference components and scroll behaviour.
+- `docs/`: project-specific documentation.
 
-## Verification note
+## Important product rules
 
-The JSX/JavaScript files have been syntax-checked. Dependency installation could not complete in the current environment, so a Vite production build and live browser interaction test have not yet been verified. Run `npm install` on a machine with package-registry access, then `npm run build`.
+- Visitor messages are private enquiries, never public posts.
+- A frontend confirmation is not proof that a message was delivered.
+- Do not add credentials or private API keys to browser code.
+- Do not implement role security by hiding UI alone; enforce permissions on the backend.
+- Keep the existing design of pages outside the authorised scope unchanged.
+- Check the project guide before introducing a new dependency or changing shared styles.
 
-## Project structure
+## Current scope and limitations
 
-```text
-src/
-  components/
-    MessageForm.jsx
-    SiteShell.jsx
-  data/
-    content.js
-  pages/
-    Home.jsx
-    Projects.jsx
-    Blogs.jsx
-    About.jsx
-  App.jsx
-  main.jsx
-  styles.css
-```
+This is an evolving frontend. Authentication, database persistence, server-side permissions, message delivery, email marketing and production analytics require backend/provider integration. The frontend must not present these as complete until those integrations exist.
