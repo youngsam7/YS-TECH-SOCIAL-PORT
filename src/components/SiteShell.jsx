@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight, Sun } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+import ThemeSwitcher from './theme/ThemeSwitcher.jsx';
 import ProfileImage from '../assets/profile_image.jpg';
 
 export function openMessage() {
@@ -51,9 +52,7 @@ export function FeedHeader() {
           Start a project <ArrowUpRight size={15} />
         </button>
 
-        <button className='button button-light' type='button' onClick=''>
-          <Sun size={15} />
-        </button>
+        <ThemeSwitcher />
       </div>
     </header>
   );
