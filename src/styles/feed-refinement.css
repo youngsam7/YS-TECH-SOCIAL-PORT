@@ -44,7 +44,7 @@ button, input, textarea { font-size: inherit; }
 
 /* Theme dropdown */
 .theme-switcher { position: relative; z-index: 50; }
-.theme-switcher__trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.theme-switcher__trigger { display: inline-flex; align-items: center; gap: 0px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .theme-switcher__trigger-label { font-size: 13px; }
 .theme-switcher__menu { position: absolute; top: calc(100% + 9px); right: 0; width: 190px; padding: 9px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 14px 38px rgba(20,35,50,.16); }
 .theme-switcher__caption { margin: 4px 8px 7px; color: var(--muted); font-size: 12px; }

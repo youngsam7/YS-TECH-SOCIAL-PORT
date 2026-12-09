@@ -32,8 +32,8 @@ export default function ThemeSwitcher() {
     <div className="theme-switcher" ref={rootRef}>
       <button className="theme-switcher__trigger" type="button" aria-label="Choose appearance"
         aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        <CurrentIcon size={17} /><span className="theme-switcher__trigger-label">Appearance</span>
-        <ChevronDown size={14} />
+        <CurrentIcon size={20} /><span className="theme-switcher__trigger-label"></span>
+        {/* <ChevronDown size={14} /> */}
       </button>
       {open && <div className="theme-switcher__menu" role="menu" aria-label="Appearance">
         <p className="theme-switcher__caption">Appearance</p>
