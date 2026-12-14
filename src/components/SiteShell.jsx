@@ -51,24 +51,23 @@ export function FeedHeader() {
 }
 // BLOGS HEADER
 export function BlogsHeader() {
+	const [menuOpen, setMenuOpen] = useState(false);
 	return (
-		<header className='topbar feed'>
-			<Link to='/' className='brand'>
-				<span className='brand-mark'>YS</span>
-				<span>
-					<strong>YS Tech</strong>
-					<small>Your Tech Partner for Growth</small>
-				</span>
-			</Link>
-			<div className='buttons'>
-				<NavLink to='/' className='button button-primary'>
-					Return to Feeds
-					<ArrowUpRight size={15} />
-				</NavLink>
-
-				<ThemeSwitcher />
-			</div>
-		</header>
+		<>
+			<header className='topbar feed'>
+				<button className='mobile-menu-trigger' type='button' aria-label='Open navigation' aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu size={21}/></button>
+				<Link to='/' className='mobile-top-brand brand'>
+					<span className='brand-mark'>YS</span>
+					<span><strong>YS Tech<span className='brand-dot'>•</span></strong><small>Your Tech Partner for Growth</small></span>
+				</Link>
+				<nav className='topnav'><NavLink to='/'>Feed</NavLink><NavLink to='/blogs'>Blogs</NavLink><NavLink to='/projects'>Projects</NavLink><NavLink to='/about'>About</NavLink></nav>
+				<div className='buttons'>
+					<NavLink to='/' className='button button-primary'>Return to Feeds <ArrowUpRight size={15}/></NavLink>
+					<ThemeSwitcher/>
+				</div>
+			</header>
+			<MobileSidebar open={menuOpen} onClose={() => setMenuOpen(false)} onContact={() => { setMenuOpen(false); openMessage(); }}/>
+		</>
 	);
 }
 
