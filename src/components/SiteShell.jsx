@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Menu } from 'lucide-react';
+import MobileSidebar from './MobileSidebar.jsx';
 import ThemeSwitcher from './theme/ThemeSwitcher.jsx';
 import ProfileImage from '../assets/profile_image.jpg';
 
@@ -35,25 +37,22 @@ export function Header() {
 }
 // FEEDS/HOME HEADER
 export function FeedHeader() {
+	const [menuOpen, setMenuOpen] = useState(false);
 	return (
-		<header className='topbar feed'>
-			<nav className='topnav'>
-				<NavLink to='/'>Feeds</NavLink>
-				<NavLink to='/blogs'>Blogs</NavLink>
-				<NavLink to='/projects'>Projects</NavLink>
-				<NavLink to='/about'>About</NavLink>
-			</nav>
-			<div className='buttons'>
-				<button
-					className='button button-outline top-contact'
-					type='button'
-					onClick={openMessage}>
-					Start a project <ArrowUpRight size={15} />
-				</button>
-
-				<ThemeSwitcher />
-			</div>
-		</header>
+		<>
+			<header className='topbar feed'>
+				<button className='mobile-menu-trigger' type='button' aria-label='Open navigation' aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu size={21}/></button>
+				<Link to='/' className='mobile-top-brand'><span className='brand-mark'>YS</span><span><strong>YS Tech<span className='brand-dot'>•</span></strong><small>Web development studio</small></span></Link>
+				<nav className='topnav'>
+					<NavLink to='/'>Feeds</NavLink><NavLink to='/blogs'>Blogs</NavLink><NavLink to='/projects'>Projects</NavLink><NavLink to='/about'>About</NavLink>
+				</nav>
+				<div className='buttons'>
+					<button className='button button-outline top-contact' type='button' onClick={openMessage}>Start a project <ArrowUpRight size={15}/></button>
+					<ThemeSwitcher />
+				</div>
+			</header>
+			<MobileSidebar open={menuOpen} onClose={() => setMenuOpen(false)} onContact={() => { setMenuOpen(false); openMessage(); }} />
+		</>
 	);
 }
 // BLOGS HEADER
