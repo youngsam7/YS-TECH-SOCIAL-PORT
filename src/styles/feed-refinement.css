@@ -370,3 +370,20 @@ p, li, .muted, .profile-copy, .service-list, .post-copy,
 :root[data-theme="dark"] .post-top, :root[data-theme="dark"] .project-meta,
 :root[data-theme="dark"] .about-stats > div { border-color:var(--line); }
 :root[data-theme="dark"] .theme-switcher__trigger { background:var(--surface); color:var(--ink); border-color:var(--line); }
+
+@media (max-width:1023px) {
+  .topbar:not(.feed) { justify-content:flex-start; gap:12px; padding-inline:16px; }
+  .topbar:not(.feed) .mobile-menu-trigger { display:inline-flex; }
+  .topbar:not(.feed) .topnav { display:none; }
+  .topbar:not(.feed) .brand { margin-right:auto; min-width:0; }
+  .topbar:not(.feed) .brand small { white-space:nowrap; }
+  .topbar:not(.feed) .top-contact { white-space:nowrap; padding:9px 12px; }
+}
+@media (max-width:767px) {
+  .topbar:not(.feed) { height:64px; padding-inline:12px; }
+  .topbar:not(.feed) .brand { gap:8px; }
+  .topbar:not(.feed) .brand-mark { width:39px; height:39px; }
+  .topbar:not(.feed) .brand strong { font-size:16px; }
+  .topbar:not(.feed) .brand small { font-size:10px; }
+  .topbar:not(.feed) .top-contact { font-size:12px; }
+}
