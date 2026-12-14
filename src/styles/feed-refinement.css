@@ -246,11 +246,8 @@ p, li, .muted, .profile-copy, .service-list, .post-copy,
   .feed-column {
     height:100%; min-height:0; overflow-y:auto; overflow-x:hidden;
     overscroll-behavior:contain; scrollbar-width:auto;
-    scrollbar-color:#8293a3 transparent; padding:0 8px 28px 0;
+    scrollbar-color:auto; padding:0 8px 28px 0;
   }
-  .feed-column::-webkit-scrollbar { width:10px; }
-  .feed-column::-webkit-scrollbar-thumb { background:#8293a3; border:3px solid transparent; border-radius:12px; background-clip:padding-box; }
-  .feed-column::-webkit-scrollbar-track { background:transparent; }
   .feed-column > .topbar.feed { position:sticky; top:0; z-index:15; }
   .mobile-sidebar, .mobile-sidebar__backdrop { display:none !important; }
   .footer { display:none; }
@@ -350,3 +347,26 @@ p, li, .muted, .profile-copy, .service-list, .post-copy,
 @media (prefers-reduced-motion:reduce) {
   .mobile-sidebar, .mobile-sidebar__backdrop { transition:none !important; }
 }
+
+:root[data-theme="dark"] .filter-chip,
+:root[data-theme="dark"] .tag,
+:root[data-theme="dark"] .project-meta,
+:root[data-theme="dark"] .project-label-guide,
+:root[data-theme="dark"] .project-results,
+:root[data-theme="dark"] .process-step,
+:root[data-theme="dark"] .audience-examples p {
+  background-color:var(--surface-raised);
+  border-color:var(--line);
+  color:var(--ink);
+}
+:root[data-theme="dark"] .filter-chip { color:var(--muted); }
+:root[data-theme="dark"] .filter-chip.active { background:var(--accent); color:var(--control-text); border-color:var(--accent); }
+:root[data-theme="dark"] .post-card, :root[data-theme="dark"] .project-card,
+:root[data-theme="dark"] .empty-articles, :root[data-theme="dark"] .support-card,
+:root[data-theme="dark"] .blog-contact, :root[data-theme="dark"] .about-stats,
+:root[data-theme="dark"] .service-card, :root[data-theme="dark"] .principle {
+  background:var(--surface); border-color:var(--line); color:var(--ink);
+}
+:root[data-theme="dark"] .post-top, :root[data-theme="dark"] .project-meta,
+:root[data-theme="dark"] .about-stats > div { border-color:var(--line); }
+:root[data-theme="dark"] .theme-switcher__trigger { background:var(--surface); color:var(--ink); border-color:var(--line); }
