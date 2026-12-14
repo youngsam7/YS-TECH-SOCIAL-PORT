@@ -231,7 +231,7 @@ p, li, .muted, .profile-copy, .service-list, .post-copy,
   html, body, #root { height:100%; min-height:0; overflow:hidden; }
   #root { min-height:0; }
   .site-grid {
-    height:calc(100dvh - 76px); min-height:0; overflow:hidden;
+    height:100dvh; min-height:0; overflow:hidden;
     grid-template-columns:minmax(220px,260px) minmax(0,650px) minmax(240px,280px);
     align-items:stretch; padding-bottom:18px;
   }
