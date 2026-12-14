@@ -20,6 +20,7 @@ import { posts } from '../data/content.js';
 import FeedHero from '../features/feed/components/FeedHero.jsx';
 import Highlights from '../features/feed/components/Highlights.jsx';
 import QuickMessage from '../features/feed/components/QuickMessage.jsx';
+import ScrollableRow from '../components/ui/ScrollableRow.jsx';
 
 const categories = [
   'All posts',
@@ -84,7 +85,7 @@ export default function Home() {
                 Read the blog <ArrowUpRight size={14} />
               </Link>
             </div>
-            <div className='filter-row'>
+            <ScrollableRow className='filter-row' label='Filter feed posts'>
               {categories.map((c) => {
                 const count =
                   c === 'All posts'
@@ -113,7 +114,7 @@ export default function Home() {
                   </button>
                 );
               })}
-            </div>
+            </ScrollableRow>
             <div className='post-list'>
               {visible.map((post) => (
                 <article className='post-card panel' key={post.id}>
