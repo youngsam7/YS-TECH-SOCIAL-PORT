@@ -11,28 +11,22 @@ export function openMessage() {
 
 // GENERAL HEADER
 export function Header() {
+	const [menuOpen, setMenuOpen] = useState(false);
 	return (
-		<header className='topbar'>
-			<Link to='/' className='brand'>
-				<span className='brand-mark'>YS</span>
-				<span>
-					<strong>YS Tech</strong>
-					<small>Your Tech Partner for Growth</small>
-				</span>
-			</Link>
-			<nav className='topnav'>
-				<NavLink to='/'>Feed</NavLink>
-				<NavLink to='/blogs'>Blogs</NavLink>
-				<NavLink to='/projects'>Projects</NavLink>
-				<NavLink to='/about'>About</NavLink>
-			</nav>
-			<button
-				className='button button-primary top-contact'
-				type='button'
-				onClick={openMessage}>
-				Contact <ArrowUpRight size={15} />
-			</button>
-		</header>
+		<>
+			<header className='topbar'>
+				<button className='mobile-menu-trigger' type='button' aria-label='Open navigation' aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu size={21}/></button>
+				<Link to='/' className='brand'>
+					<span className='brand-mark'>YS</span>
+					<span><strong>YS Tech</strong><small>Your Tech Partner for Growth</small></span>
+				</Link>
+				<nav className='topnav'>
+					<NavLink to='/'>Feed</NavLink><NavLink to='/blogs'>Blogs</NavLink><NavLink to='/projects'>Projects</NavLink><NavLink to='/about'>About</NavLink>
+				</nav>
+				<button className='button button-primary top-contact' type='button' onClick={openMessage}>Contact <ArrowUpRight size={15}/></button>
+			</header>
+			<MobileSidebar open={menuOpen} onClose={() => setMenuOpen(false)} onContact={() => { setMenuOpen(false); openMessage(); }} />
+		</>
 	);
 }
 // FEEDS/HOME HEADER
