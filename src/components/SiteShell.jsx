@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ArrowUpRight, Menu } from 'lucide-react';
 import MobileSidebar from './MobileSidebar.jsx';
@@ -23,7 +23,7 @@ export function Header() {
 				<nav className='topnav'>
 					<NavLink to='/'>Feed</NavLink><NavLink to='/blogs'>Blogs</NavLink><NavLink to='/projects'>Projects</NavLink><NavLink to='/about'>About</NavLink>
 				</nav>
-				<button className='button button-primary top-contact' type='button' onClick={openMessage}>Contact <ArrowUpRight size={15}/></button>
+				<div className='header-actions'><button className='button button-primary top-contact' type='button' onClick={openMessage}>Contact <ArrowUpRight size={15}/></button><ThemeSwitcher /></div>
 			</header>
 			<MobileSidebar open={menuOpen} onClose={() => setMenuOpen(false)} onContact={() => { setMenuOpen(false); openMessage(); }} />
 		</>
@@ -51,23 +51,17 @@ export function FeedHeader() {
 }
 // BLOGS HEADER
 export function BlogsHeader() {
-	const [menuOpen, setMenuOpen] = useState(false);
 	return (
-		<>
-			<header className='topbar feed'>
-				<button className='mobile-menu-trigger' type='button' aria-label='Open navigation' aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Menu size={21}/></button>
-				<Link to='/' className='mobile-top-brand brand'>
-					<span className='brand-mark'>YS</span>
-					<span><strong>YS Tech<span className='brand-dot'>•</span></strong><small>Your Tech Partner for Growth</small></span>
-				</Link>
-				<nav className='topnav'><NavLink to='/'>Feed</NavLink><NavLink to='/blogs'>Blogs</NavLink><NavLink to='/projects'>Projects</NavLink><NavLink to='/about'>About</NavLink></nav>
-				<div className='buttons'>
-					<NavLink to='/' className='button button-primary'>Return to Feeds <ArrowUpRight size={15}/></NavLink>
-					<ThemeSwitcher/>
-				</div>
-			</header>
-			<MobileSidebar open={menuOpen} onClose={() => setMenuOpen(false)} onContact={() => { setMenuOpen(false); openMessage(); }}/>
-		</>
+		<header className='topbar blogs-topbar'>
+			<Link to='/' className='brand blogs-topbar__brand'>
+				<span className='brand-mark'>YS</span>
+				<span><strong>YS Tech</strong><small>Your Tech Partner for Growth</small></span>
+			</Link>
+			<div className='blogs-topbar__actions'>
+				<NavLink to='/' className='button button-primary'>Back to Feeds <ArrowUpRight size={15}/></NavLink>
+				<ThemeSwitcher />
+			</div>
+		</header>
 	);
 }
 

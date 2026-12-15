@@ -366,3 +366,196 @@ h1, h2, h3, h4, .brand h3, .profile-body h3, .profile-body h4,
 @media (prefers-reduced-motion: reduce) {
   .mobile-sidebar, .mobile-sidebar__backdrop { transition: none !important; }
 }
+
+
+/* Follow-up refinements: transparent form controls, semantic project tags,
+   consistent dark buttons, page-specific header and About section contrast. */
+.message-modal,
+.message-modal .message-form,
+.message-form,
+.message-modal .message-form label {
+  color: var(--ink);
+}
+.message-modal .message-form input:not([type='file']),
+.message-modal .message-form textarea,
+.message-modal input:not([type='file']),
+.message-modal textarea,
+.message-form input:not([type='file']),
+.message-form textarea,
+.message-form select,
+.form-control,
+input[type='text'], input[type='email'], input[type='url'], input[type='tel'],
+input[type='search'], input[type='number'], textarea, select {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  box-shadow: none;
+}
+.message-modal .message-form input:focus,
+.message-modal .message-form textarea:focus,
+.message-form input:focus,
+.message-form textarea:focus,
+.message-form select:focus,
+input:focus, textarea:focus, select:focus {
+  background: transparent !important;
+  border-color: var(--accent-strong) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.message-modal { background: var(--surface) !important; color: var(--ink); border-color: var(--line); }
+.message-modal-heading h2, .message-prompt h2 { color: var(--ink); }
+.message-modal .message-form label { color: var(--ink) !important; }
+.message-modal .form-notice { background: var(--surface-raised); color: var(--ink); border: 1px solid var(--line); }
+
+/* Light buttons must become dark-surface controls in dark mode. */
+.button-light {
+  background: var(--surface-raised) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+}
+:root[data-theme="dark"] .button-light,
+:root[data-theme="dark"] .button-outline,
+:root[data-theme="dark"] .button:not(.button-primary) {
+  background: #1a3045;
+  color: #edf5fa;
+  border-color: #3b5368;
+}
+:root[data-theme="dark"] .button-light:hover,
+:root[data-theme="dark"] .button-outline:hover {
+  background: #25445b !important;
+  color: #ffffff !important;
+  border-color: #5b7b91 !important;
+}
+:root[data-theme="dark"] .projects-cta,
+:root[data-theme="dark"] .about-cta,
+:root[data-theme="dark"] .rail-cta {
+  background: #142b40 !important;
+  color: #edf5fa;
+  border: 1px solid #30475b;
+}
+:root[data-theme="dark"] .projects-cta h2,
+:root[data-theme="dark"] .about-cta h2,
+:root[data-theme="dark"] .rail-cta h3 { color: #f0f5f9; }
+:root[data-theme="dark"] .projects-cta p,
+:root[data-theme="dark"] .about-cta p { color: #bdcbd8; }
+
+/* Project technology stacks are metadata, not a tab or button strip. */
+.project-info .tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  overflow: visible;
+  gap: 7px;
+  padding: 0;
+}
+.project-info .tag-row .tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* Blogs gets a deliberately minimal, non-wrapping header. */
+.blogs-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 76px;
+  padding: 10px clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+  background: var(--page-bg);
+}
+.blogs-topbar__brand { flex: 0 1 auto; min-width: 0; }
+.blogs-topbar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 12px;
+}
+.blogs-topbar__actions .button { white-space: nowrap; flex: 0 0 auto; }
+.blogs-topbar .theme-switcher { flex: 0 0 42px; }
+.blogs-topbar .brand small { white-space: nowrap; }
+.header-actions { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+.topbar { position: sticky; top: 0; z-index: 90; }
+.topbar.is-scrolled {
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(16px);
+}
+@media (max-width: 520px) {
+  .blogs-topbar { min-height: 66px; gap: 8px; padding-inline: 12px; }
+  .blogs-topbar .brand { gap: 8px; }
+  .blogs-topbar .brand-mark { width: 38px; height: 38px; flex: 0 0 38px; }
+  .blogs-topbar .brand strong { font-size: 14px; }
+  .blogs-topbar .brand small { font-size: 9px; }
+  .blogs-topbar__actions { gap: 7px; }
+  .blogs-topbar__actions .button { min-height: 38px; padding: 8px 10px; font-size: 11px; }
+  .blogs-topbar .theme-switcher__trigger { width: 38px; height: 38px; }
+}
+@media (max-width: 360px) {
+  .blogs-topbar .brand small { display: none; }
+  .blogs-topbar__actions .button { font-size: 10px; padding-inline: 8px; }
+}
+
+/* Improve the About page's explanatory copy and restore card breathing room. */
+.service-card, .principle {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.service-card p, .principle p, .process-step p,
+.section-lead, .about-section > p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.service-card h3, .principle h3, .process-step h3 { color: var(--ink); font-size: 16px; }
+.process-step {
+  padding: 20px 16px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+.process-note {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface-raised) !important;
+  color: var(--muted) !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.principle-grid { gap: 14px; }
+.principle { border-top: 2px solid var(--accent); }
+.about-cta {
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-raised) !important;
+}
+.about-cta p { color: var(--muted) !important; font-size: 14px; line-height: 1.8; }
+:root[data-theme="dark"] .service-card,
+:root[data-theme="dark"] .principle,
+:root[data-theme="dark"] .process-step,
+:root[data-theme="dark"] .process-note,
+:root[data-theme="dark"] .about-cta {
+  background: #14283b !important;
+  border-color: #30475b;
+  color: #f0f5f9;
+}
+:root[data-theme="dark"] .service-card p,
+:root[data-theme="dark"] .principle p,
+:root[data-theme="dark"] .process-step p,
+:root[data-theme="dark"] .process-note,
+:root[data-theme="dark"] .about-cta p { color: #bdcbd8 !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar, .blogs-topbar { transition: box-shadow .22s ease, background-color .22s ease; }
+}

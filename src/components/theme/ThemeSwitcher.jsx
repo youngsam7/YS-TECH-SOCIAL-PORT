@@ -12,7 +12,15 @@ export default function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
-  const current = OPTIONS.find((option) => option.value === theme) ?? OPTIONS[1];
+  const [systemDark, setSystemDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches);
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = (event) => setSystemDark(event.matches);
+    media.addEventListener?.('change', update);
+    return () => media.removeEventListener?.('change', update);
+  }, []);
+  const effectiveTheme = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
+  const current = OPTIONS.find((option) => option.value === effectiveTheme) ?? OPTIONS[1];
   const CurrentIcon = current.Icon;
 
   useEffect(() => {
@@ -36,7 +44,7 @@ export default function ThemeSwitcher() {
       <button
         className="theme-switcher__trigger"
         type="button"
-        aria-label={`Appearance: ${current.label}. Choose appearance`}
+        aria-label={`Current appearance: ${current.label}. Choose appearance`}
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
