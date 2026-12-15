@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import ProfileImage from '../../../assets/profile_image.jpg';
 import { openMessage } from '../../../components/SiteShell.jsx';
 
-/** Feed identity card. Copy and destinations stay in one small component. */
 export default function FeedHero() {
   return (
     <section className="feed-hero panel" aria-labelledby="feed-hero-title">
@@ -20,7 +19,7 @@ export default function FeedHero() {
             <span className="feed-hero__availability"><i /> Open to new projects</span>
           </div>
           <div className="feed-hero__actions">
-            <button className="button button-primary" type="button" onClick={openMessage}><ArrowUpRight size={16}/> Start a project</button>
+            <button className="button button-primary" type="button" onClick={openMessage}><ArrowUpRight size={16} /> Start a project</button>
             <Link className="button button-outline" to="/projects">View work</Link>
           </div>
         </div>
