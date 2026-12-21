@@ -17,6 +17,9 @@ import {
   FeedHeader,
 } from '../components/SiteShell.jsx';
 import { posts } from '../data/content.js';
+import FeedHero from '../features/feed/components/FeedHero.jsx';
+import Highlights from '../features/feed/components/Highlights.jsx';
+import QuickMessage from '../features/feed/components/QuickMessage.jsx';
 
 const categories = [
   'All posts',
@@ -65,106 +68,9 @@ export default function Home() {
             
           </div>
 
-          <section className='hero-panel'>
-            <div className='hero-cover' />
-            <div className='hero-content'>
-              {/* <span className='eyebrow'>YOUR TECH PARTNER FOR GROWTH</span> */}
-
-              <div className='meta'>
-                <img className='avatar' src={''} alt='Young Sam' srcset='' />
-                <div>
-                  <h2>Young Sam</h2>
-                  <p className='hero-tagline'>Your Tech Partner for Growth</p>
-                </div>
-                <div className='hero-actions'>
-                  <button
-                    type='button'
-                    onClick={openMessage}
-                    className='button button-primary'
-                  >
-                    Start a project <ArrowUpRight size={15} />
-                  </button>
-                  <Link to='/projects' className='button button-outline'>
-                    View work
-                  </Link>
-                </div>
-              </div>
-
-              {/* <div>
-                <div>
-                  <h2>YS Tech</h2>
-                  <p className='hero-tagline'>Your Tech Partner for Growth</p>
-                </div>
-                <div className='hero-actions'>
-                  <button
-                    type='button'
-                    onClick={openMessage}
-                    className='button button-primary'
-                  >
-                    Start a project <ArrowUpRight size={15} />
-                  </button>
-                  <Link to='/projects' className='button button-outline'>
-                    View work
-                  </Link>
-                </div>
-              </div> */}
-
-              <p>
-                Websites, storefronts and the maintenance that keeps them
-                useful. Built by Young Sam, handed over with everything
-                documented.
-              </p>
-              {/* <div className='hero-meta'>
-                <span>
-                  Independent studio · Remote, working with clients elsewhere
-                </span>
-                <span className='availability'>
-                  <i /> Open to new projects
-                </span>
-              </div> */}
-            </div>
-          </section>
-          <section className='highlights panel'>
-            <div className='section-head'>
-              <div>
-                <span className='eyebrow'>QUICK LOOK</span>
-                <h2>Highlights</h2>
-              </div>
-              <span className='muted tiny'>Jump to a topic · Swipe</span>
-            </div>
-            <div className='highlight-list'>
-              <Link to='/projects' className='highlight-tile highlight-work'>
-                <span>01 / WORK</span>
-                <strong>Selected builds</strong>
-              </Link>
-              <Link to='/projects' className='highlight-tile highlight-store'>
-                <span>02 / STOREFRONTS</span>
-                <strong>Commerce experiences</strong>
-              </Link>
-              <Link to='/about' className='highlight-tile highlight-studio'>
-                <span>03 / STUDIO</span>
-                <strong>How I work</strong>
-              </Link>
-            </div>
-          </section>
-          <section className='message-prompt panel'>
-            <div>
-              <span className='eyebrow'>PRIVATE MESSAGE</span>
-              <h2>Have a question or an idea?</h2>
-              <p className='muted'>
-                Send YS Tech a message. No account needed, and nothing is posted
-                publicly.
-              </p>
-            </div>
-            <button
-              type='button'
-              className='message-launch'
-              onClick={openMessage}
-            >
-              <span>Send YS Tech a message…</span>
-              <span aria-hidden='true'>↗</span>
-            </button>
-          </section>
+          <FeedHero />
+          <Highlights onSayHello={openMessage} />
+          <QuickMessage onOpen={openMessage} />
           <section className='latest-section'>
             <div className='section-head'>
               <div>

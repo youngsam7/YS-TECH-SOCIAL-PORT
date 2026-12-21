@@ -1,7 +1,7 @@
 {
-  "name": "ys-tech-rebuild",
+  "name": "ys-tech-social-port",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -9,13 +9,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
-    "tailwindcss": "^4.3.5",
     "vite": "latest"
   }
 }
